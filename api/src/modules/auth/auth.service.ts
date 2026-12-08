@@ -28,7 +28,6 @@ export const registerUserService = async (data: RegisterInput) => {
             throw new Error("Email already exists");
         }
 
-        // Account was created previously but never verified: update credentials and send fresh OTP
         const hashedPassword = await bcrypt.hash(data.password, 10);
         existingUser.firstName = data.firstName;
         existingUser.lastName = data.lastName;

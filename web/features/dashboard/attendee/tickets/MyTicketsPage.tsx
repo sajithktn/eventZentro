@@ -101,7 +101,6 @@ function MyTicketsContent() {
   return (
     <main className="flex min-h-[calc(100vh-72px)] w-full flex-col justify-between overflow-hidden bg-[#08070d] text-white">
       <div>
-        {/* Top Hero Banner matching homepage aesthetics */}
         <section className="relative isolate overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_top_left,#5b21b6_0%,transparent_36%),radial-gradient(circle_at_80%_20%,#be123c_0%,transparent_30%),linear-gradient(135deg,#08070d_0%,#110d1e_48%,#08070d_100%)]">
           <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-purple-600/20 blur-[100px]" />
           <div className="pointer-events-none absolute right-0 top-0 h-[400px] w-[400px] rounded-full bg-pink-500/20 blur-[120px]" />
@@ -147,7 +146,6 @@ function MyTicketsContent() {
           </div>
         </section>
 
-        {/* Results Section */}
         <section className="relative mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8">
           <div id={paginationTargetId} ref={resultsRef} />
 
@@ -216,7 +214,6 @@ function MyTicketsContent() {
                       className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#110e1c] shadow-2xl transition duration-300 hover:border-pink-500/30 hover:shadow-pink-500/10"
                     >
                       <div className="grid lg:grid-cols-[280px_1fr_260px] xl:grid-cols-[320px_1fr_280px]">
-                        {/* Event Banner Image */}
                         <div className="relative min-h-60 overflow-hidden bg-black/40 lg:min-h-full">
                           <img
                             src={event?.bannerImage || fallbackEventImage}
@@ -232,7 +229,6 @@ function MyTicketsContent() {
                           </div>
                         </div>
 
-                        {/* Booking Details */}
                         <div className="flex min-w-0 flex-col justify-between p-6 sm:p-7">
                           <div>
                             <div className="flex flex-wrap items-center gap-3">
@@ -311,9 +307,7 @@ function MyTicketsContent() {
                           </div>
                         </div>
 
-                        {/* Ticket Stub Area */}
                         <div className="relative flex flex-col justify-between border-t border-dashed border-white/10 bg-white/[0.02] p-6 lg:border-l lg:border-t-0">
-                          {/* Ticket notch cutouts */}
                           <span className="absolute -left-3 -top-3 hidden h-6 w-6 rounded-full border border-white/10 bg-[#08070d] lg:block" />
                           <span className="absolute -bottom-3 -left-3 hidden h-6 w-6 rounded-full border border-white/10 bg-[#08070d] lg:block" />
 

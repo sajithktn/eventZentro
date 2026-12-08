@@ -335,7 +335,6 @@ export default function OrganizerApplyPage() {
   return (
     <main className="flex min-h-[calc(100vh-72px)] w-full flex-col justify-between overflow-hidden bg-[#08070d] text-white">
       <div>
-        {/* Full-bleed Hero Banner matching Homepage & Events Page */}
         <section className="relative isolate overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_top_left,#5b21b6_0%,transparent_36%),radial-gradient(circle_at_80%_20%,#be123c_0%,transparent_30%),linear-gradient(135deg,#08070d_0%,#110d1e_48%,#08070d_100%)]">
           <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-purple-600/20 blur-[100px]" />
           <div className="pointer-events-none absolute right-0 top-0 h-[400px] w-[400px] rounded-full bg-pink-500/20 blur-[120px]" />
@@ -362,13 +361,11 @@ export default function OrganizerApplyPage() {
           </div>
         </section>
 
-        {/* Application Form Card */}
         <section className="relative mx-auto w-full max-w-[1200px] px-4 py-10 sm:px-6 lg:px-8">
           <form
             onSubmit={handleSubmit}
             className="overflow-hidden rounded-3xl border border-white/10 bg-[#120f1c] shadow-2xl"
           >
-            {/* Form Section Header */}
             <div className="border-b border-white/10 bg-white/[0.02] px-6 py-6 sm:px-8">
               <div className="flex items-center gap-4">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500/20 to-purple-500/20 text-pink-400 shadow-inner">
@@ -387,7 +384,6 @@ export default function OrganizerApplyPage() {
             </div>
 
             <div className="space-y-8 p-6 sm:p-8">
-              {/* Basic Details Section */}
               <section>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-pink-400">
                   Basic Details
@@ -461,7 +457,6 @@ export default function OrganizerApplyPage() {
                     </div>
                   </FormField>
 
-                  {/* Compact Location Input with Inline GPS Detect Button */}
                   <FormField label="Location" htmlFor="location">
                     <div className="relative flex items-center">
                       <MapPin
@@ -526,7 +521,6 @@ export default function OrganizerApplyPage() {
                 </div>
               </section>
 
-              {/* Online Presence Section */}
               <section className="border-t border-white/10 pt-6">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-pink-400">
@@ -590,7 +584,6 @@ export default function OrganizerApplyPage() {
                     </div>
                   </FormField>
 
-                  {/* Profile Image or Logo Upload */}
                   <FormField label="Profile image or logo" htmlFor="profileImageUpload">
                     <input
                       ref={profileImageInputRef}
@@ -680,7 +673,6 @@ export default function OrganizerApplyPage() {
               </section>
             </div>
 
-            {/* Form Actions Footer */}
             <div className="flex flex-col-reverse gap-3 border-t border-white/10 bg-white/[0.02] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
               <button
                 type="button"

@@ -63,7 +63,6 @@ app.use(
 
 app.use("/api/admin", adminRoutes);
 
-// Catch-all 404 handler for undefined API routes
 app.use((_req: Request, res: Response) => {
   res.status(404).json({
     success: false,
@@ -71,7 +70,6 @@ app.use((_req: Request, res: Response) => {
   });
 });
 
-// Global unhandled error middleware
 app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   console.error("Unhandled API error:", err);
 

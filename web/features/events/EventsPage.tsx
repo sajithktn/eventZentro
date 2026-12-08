@@ -215,7 +215,6 @@ function EventsContent() {
 
   return (
     <main className="min-h-[calc(100vh-72px)] w-full overflow-hidden bg-[#08070d] text-white">
-      {/* Full-width Hero and Filter Section */}
       <section className="relative isolate overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_top_left,#5b21b6_0%,transparent_36%),radial-gradient(circle_at_80%_20%,#be123c_0%,transparent_30%),linear-gradient(135deg,#08070d_0%,#110d1e_48%,#08070d_100%)] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <div className="hero-orb-one pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-purple-600/25 blur-[100px]" />
         <div className="hero-orb-two pointer-events-none absolute right-0 top-0 h-[400px] w-[400px] rounded-full bg-pink-500/20 blur-[120px]" />
@@ -239,10 +238,8 @@ function EventsContent() {
             Discover concerts, festivals, sports, workshops and unforgettable experiences happening near you.
           </p>
 
-          {/* Sleek Compact Search & Filter Toolbar */}
           <div className="mt-6 w-full rounded-2xl border border-white/15 bg-white/[0.08] p-2 shadow-2xl backdrop-blur-2xl">
             <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
-              {/* Search by keyword */}
               <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl bg-black/30 px-4 py-2.5 sm:py-3">
                 <Search size={18} className="shrink-0 text-pink-400" />
                 <input
@@ -264,7 +261,6 @@ function EventsContent() {
                 )}
               </div>
 
-              {/* Location Input with inline GPS detection */}
               <div className="flex min-w-[210px] items-center gap-2 rounded-xl bg-black/30 px-3.5 py-2.5 sm:py-3">
                 <MapPin size={18} className="shrink-0 text-orange-400" />
                 <input
@@ -300,7 +296,6 @@ function EventsContent() {
                 </button>
               </div>
 
-              {/* Category Dropdown */}
               <div className="flex min-w-[170px] items-center gap-2 rounded-xl bg-black/30 px-3.5 py-2.5 sm:py-3">
                 <Layers size={17} className="shrink-0 text-purple-400" />
                 <select
@@ -321,7 +316,6 @@ function EventsContent() {
                 </select>
               </div>
 
-              {/* Sort Dropdown */}
               <div className="flex min-w-[150px] items-center gap-2 rounded-xl bg-black/30 px-3.5 py-2.5 sm:py-3">
                 <ArrowUpDown size={16} className="shrink-0 text-yellow-400" />
                 <select
@@ -341,7 +335,6 @@ function EventsContent() {
                 </select>
               </div>
 
-              {/* Filters Toggle Button */}
               <button
                 type="button"
                 onClick={() => setShowFilters((prev) => !prev)}
@@ -361,11 +354,9 @@ function EventsContent() {
               </button>
             </div>
 
-            {/* Compact Secondary Filters (Price & Date) */}
             {showFilters && (
               <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-2.5 text-xs text-white/80">
                 <div className="flex flex-wrap items-center gap-4">
-                  {/* Price Range */}
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-white/60">Price (₹):</span>
                     <input
@@ -387,7 +378,6 @@ function EventsContent() {
                     />
                   </div>
 
-                  {/* Date Range */}
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-white/60">Date:</span>
                     <input
@@ -430,7 +420,6 @@ function EventsContent() {
             )}
           </div>
 
-          {/* Quick Category Pill Tabs */}
           <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
             <button
               type="button"
@@ -459,7 +448,6 @@ function EventsContent() {
             ))}
           </div>
 
-          {/* Active Filter Chips */}
           {hasActiveFilters && (
             <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
               <span className="text-white/40">Active filters:</span>
@@ -547,7 +535,6 @@ function EventsContent() {
         </div>
       </section>
 
-      {/* Events Results Section */}
       <section className="relative mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8">
         <div id={paginationTargetId} ref={resultsRef} />
 

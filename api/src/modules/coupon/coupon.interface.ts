@@ -51,10 +51,6 @@ export interface IPromotion extends Document {
   displayText?: string;
   isDeleted: boolean;
 
-  /*
-   * Legacy coupon fields are kept readable so existing documents and
-   * bookings created by the first coupon implementation continue to work.
-   */
   minimumAmount?: number;
   maximumDiscount?: number;
   usageLimit?: number;
