@@ -1,4 +1,4 @@
-import { Request, Response } from "express";
+import { CookieOptions, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 
 import {
@@ -10,6 +10,17 @@ import {
   resendOTPService,
 } from "./auth.service";
 import User from "../user/user.model";
+
+const getAuthCookieOptions = (maxAge?: number): CookieOptions => {
+  const isProduction = process.env.NODE_ENV === "production";
+
+  return {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    ...(maxAge !== undefined ? { maxAge } : {}),
+  };
+};
 
 const setAuthCookie = (
   res: Response,
@@ -29,12 +40,7 @@ const setAuthCookie = (
     }
   );
 
-  res.cookie("token", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-  });
+  res.cookie("token", token, getAuthCookieOptions(7 * 24 * 60 * 60 * 1000));
 
   return token;
 };
@@ -110,15 +116,7 @@ export const login = async (
       await loginUserService(req.body);
 
     res
-      .cookie("token", token, {
-        httpOnly: true,
-        secure:
-          process.env.NODE_ENV ===
-          "production",
-        sameSite: "strict",
-        maxAge:
-          7 * 24 * 60 * 60 * 1000,
-      })
+      .cookie("token", token, getAuthCookieOptions(7 * 24 * 60 * 60 * 1000))
       .status(200)
       .json({
         success: true,
@@ -196,15 +194,7 @@ export const resetPassword = async (
       await resetPasswordService(req.body);
 
     res
-      .cookie("token", token, {
-        httpOnly: true,
-        secure:
-          process.env.NODE_ENV ===
-          "production",
-        sameSite: "strict",
-        maxAge:
-          7 * 24 * 60 * 60 * 1000,
-      })
+      .cookie("token", token, getAuthCookieOptions(7 * 24 * 60 * 60 * 1000))
       .status(200)
       .json({
         success: true,
@@ -265,11 +255,7 @@ export const logout = async (
 ): Promise<void> => {
   try {
     res.cookie("token", "", {
-      httpOnly: true,
-      secure:
-        process.env.NODE_ENV ===
-        "production",
-      sameSite: "strict",
+      ...getAuthCookieOptions(),
       expires: new Date(0),
     });
 

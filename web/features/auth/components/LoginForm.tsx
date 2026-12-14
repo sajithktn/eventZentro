@@ -41,8 +41,11 @@ export default function LoginForm() {
   });
 
   const handleGoogleLogin = () => {
-    window.location.href =
-      "http://localhost:5000/api/auth/google";
+    const apiBaseUrl = (
+      process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api"
+    ).replace(/\/+$/, "");
+
+    window.location.href = `${apiBaseUrl}/auth/google`;
   };
 
   const onSubmit = async (data: LoginSchema) => {

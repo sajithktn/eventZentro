@@ -16,6 +16,7 @@ import featuredEventRoutes from "./modules/featured-event/featured-event.routes"
 import organizerApplicationRoutes from "./modules/organizer-application/organizer-application.routes";
 
 const app = express();
+app.set("trust proxy", 1);
 
 const allowedOrigins = [
   process.env.CLIENT_URL,
